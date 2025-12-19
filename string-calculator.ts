@@ -1,13 +1,19 @@
 export class StringCalculator{
     add(input:string){
         if(input.length === 0) return 0
-        const operands = input.split(',')
-        return operands.reduce((total,s)=> total + Number.parseInt(s),0)
-        if (input.includes(',')){
-            const firstNumber = input.split(',')[0]
-            const secondNumber = input.split(',')[1]
-            return Number(firstNumber) + Number(secondNumber)
+        let delimiters = ','
+        let inputNumbers = input
+        if(input.slice(0,2) === '//') {
+            delimiters = input.charAt(2)
+            inputNumbers = input.slice(input.indexOf('\n')+1)
         }
-        return Number(input)
+        const delimitersRegExp = new RegExp(`[${delimiters}\n]`)
+        const calculationOperands = inputNumbers.split(delimitersRegExp)
+        return calculationOperands.reduce((total,s)=> {
+            let singleNumber = Number.parseInt(s)
+            if (singleNumber < 0) throw Error(`negatives not allowed ${s}`)
+            if (singleNumber > 1000) return total
+            return total + singleNumber
+        },0)
     }
 }

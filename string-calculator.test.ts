@@ -1,8 +1,4 @@
-// 1. Create a simple String calculator with the signature: function add(input: string): number
-// 1.1. The method can take 0, 1 or 2 numbers, and will return their sum (for an empty string it
-// will return 0) for example “” or “1” or “1,2”
-// 1.2. Start with the simplest test case of an empty string, then move to one and two numbers
-
+//6. Numbers bigger than 1000 should be ignored, so adding 2 + 1001 = 2
 import { StringCalculator } from "./string-calculator";
 
 
@@ -23,7 +19,7 @@ describe('string-calculator',()=>{
             test.each([
                 {input:"5", expected:5},
                 {input:"58", expected:58},
-                {input:"72123", expected:72123},
+                {input:"72123", expected:0},
             ])('given $input should return $expected',({input, expected})=>{
                 //Arrange
                 const sut = createSut();
@@ -35,38 +31,93 @@ describe('string-calculator',()=>{
         })
 
         describe('two input numbers ', ()=>{
-            test.each([
-                {input:"5,5", expected:10},
-                {input:"58,62", expected:120},
-                {input:"72,123", expected:195},
-            ])('given $input should return $expected',({input, expected})=>{
-                //Arrange
-                const sut = createSut();
-                //Act
-                const actual = sut.add(input)
-                //Arrange
-                expect(actual).toBe(expected)
+            describe('numbers less than 1000',()=>{
+                test.each([
+                    {input:"5,5", expected:10},
+                    {input:"58,62", expected:120},
+                    {input:"72,123", expected:195},
+                    {input:"72\n123", expected:195},
+                ])('given $input should return $expected',({input, expected})=>{
+                    //Arrange
+                    const sut = createSut();
+                    //Act
+                    const actual = sut.add(input)
+                    //Arrange
+                    expect(actual).toBe(expected)
+                })
+            })
+            describe('numbers more than 1000',()=>{
+                test.each([
+                    {input:"5,5002", expected:5},
+                    // {input:"58,62", expected:120},
+                    // {input:"72,123", expected:195},
+                    // {input:"72\n123", expected:195},
+                ])('given $input should return $expected',({input, expected})=>{
+                    //Arrange
+                    const sut = createSut();
+                    //Act
+                    const actual = sut.add(input)
+                    //Arrange
+                    expect(actual).toBe(expected)
+                })
             })
         })
 
         describe('many input numbers', ()=>{
-            test.each([
-                {input:"5,5,10,82,2,182", expected:286},
-                {input:"58,62,11101,32", expected:11253},
-                {input:"7,2,1,2,3", expected:15},
-            ])('given $input should return $expected',({input, expected})=>{
-                //Arrange
-                const sut = createSut();
-                //Act
-                const actual = sut.add(input)
-                //Arrange
-                expect(actual).toBe(expected)
+            describe('standard delimiters',()=>{
+                test.each([
+                    {input:"5,5,10,82,2,182", expected:286},
+                    {input:"58,62,11101,32", expected:152},
+                    {input:"7,2,1,2,3", expected:15},
+                    {input:"7\n2\n1\n2\n3", expected:15},
+                    {input:"7\n2,1,2\n3", expected:15},
+                ])('given $input should return $expected',({input, expected})=>{
+                    //Arrange
+                    const sut = createSut();
+                    //Act
+                    const actual = sut.add(input)
+                    //Arrange
+                    expect(actual).toBe(expected)
 
+                })
+            })
+
+            describe('personalized delimiters',()=>{
+                test.each([
+                    {input:"//;\n1;2", expected:3},
+                    {input:"//;\n58;62;11101;32", expected:152},
+                    {input:"//+\n7+2+1+2\n3", expected:15},
+                ])('given $input should return $expected',({input, expected})=>{
+                    //Arrange
+                    const sut = createSut();
+                    //Act
+                    const actual = sut.add(input)
+                    //Arrange
+                    expect(actual).toBe(expected)
+
+                })
             })
         })
 
-        test('learning test', ()=>{
 
+        describe('negative numbers',()=>{
+            test.each([
+                {input:"-5"},
+                {input:"58,-4"},
+                {input:"//+\n7+2+1+2\n-3"},
+            ])('given $input should throw error',({input})=>{
+                //Arrange
+                const sut = createSut();
+                //Act
+                const actual = ()=> sut.add(input)
+                //Arrange
+                expect(actual).toThrow()
+            })
+        })
+
+
+        test('learning test', ()=>{
+            expect(Number.parseInt('5002') === 5002).toBe(true)
         })
 
 
