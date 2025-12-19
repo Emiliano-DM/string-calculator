@@ -31,3 +31,13 @@ New lines should always be supported as delimiters in your number string.
 allowed” - and the negative that was passed, if there are multiple negatives, show all of
 them in the exception message
 6. Numbers bigger than 1000 should be ignored, so adding 2 + 1001 = 2
+
+#### Bonus steps
+1. Delimiters can be of any length with the following format: “//[{delimiter}]\n{numbers…}”
+1.1. For example: “//[***]\n1***2***3” should return 6.
+1.2. Note that the square brackets are required around the multiple character delimiter.
+1.3. A square bracket is not a valid delimiter.
+2. Allow multiple delimiters like this: “//[{delim1}][{delim2}]\n{numbers…}”
+2.1. For example “//[*][%]\n1*2%3” should return 6.
+2.2. Note that once again the square brackets are required around each custom delimiter.
+3. Make sure you can also handle multiple delimiters with length longer than one char

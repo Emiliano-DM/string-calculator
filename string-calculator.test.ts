@@ -102,23 +102,26 @@ describe('string-calculator',()=>{
 
         describe('negative numbers',()=>{
             test.each([
-                {input:"-5"},
-                {input:"58,-4"},
-                {input:"//+\n7+2+1+2\n-3"},
-            ])('given $input should throw error',({input})=>{
+                {input:"-5", expected: "negatives not allowed -5"},
+                {input:"58,-4", expected: "negatives not allowed -4"},
+                {input:"//+\n7+2+1+2\n-3", expected: "negatives not allowed -3"},
+            ])('given $input should throw error',({input, expected})=>{
                 //Arrange
                 const sut = createSut();
                 //Act
                 const actual = ()=> sut.add(input)
                 //Arrange
-                expect(actual).toThrow()
+                expect(actual).toThrow(expected)
             })
         })
 
 
-        test('learning test', ()=>{
-            expect(Number.parseInt('5002') === 5002).toBe(true)
-        })
+        // test('learning test', ()=>{
+        //     const a = '1001'.split(',').map(s=> Number.parseInt(s))
+        //     const b = a.filter(n => n <= 1000);
+        //     expect(b).toStrictEqual([])
+        //     expect(b.reduce((total,n)=>total+n)).toBe(0)
+        // })
 
 
     })
