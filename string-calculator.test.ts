@@ -1,4 +1,4 @@
-//6. Numbers bigger than 1000 should be ignored, so adding 2 + 1001 = 2
+
 import { StringCalculator } from "./string-calculator";
 
 
@@ -64,25 +64,25 @@ describe('string-calculator',()=>{
         })
 
         describe('many input numbers', ()=>{
-            describe('standard delimiters',()=>{
-                test.each([
-                    {input:"5,5,10,82,2,182", expected:286},
-                    {input:"58,62,11101,32", expected:152},
-                    {input:"7,2,1,2,3", expected:15},
-                    {input:"7\n2\n1\n2\n3", expected:15},
-                    {input:"7\n2,1,2\n3", expected:15},
-                ])('given $input should return $expected',({input, expected})=>{
-                    //Arrange
-                    const sut = createSut();
-                    //Act
-                    const actual = sut.add(input)
-                    //Arrange
-                    expect(actual).toBe(expected)
+            test.each([
+                {input:"5,5,10,82,2,182", expected:286},
+                {input:"58,62,11101,32", expected:152},
+                {input:"7,2,1,2,3", expected:15},
+                {input:"7\n2\n1\n2\n3", expected:15},
+                {input:"7\n2,1,2\n3", expected:15},
+            ])('given $input should return $expected',({input, expected})=>{
+                //Arrange
+                const sut = createSut();
+                //Act
+                const actual = sut.add(input)
+                //Arrange
+                expect(actual).toBe(expected)
 
-                })
             })
+        })
 
-            describe('personalized delimiters',()=>{
+        describe('custom delimiters',()=>{
+            describe('1 character length', ()=>{
                 test.each([
                     {input:"//;\n1;2", expected:3},
                     {input:"//;\n58;62;11101;32", expected:152},
@@ -97,8 +97,40 @@ describe('string-calculator',()=>{
 
                 })
             })
-        })
 
+            describe('any character length',()=>{
+                test.each([
+                    {input:"//[;+]\n1;+2;+1", expected:4},
+                    {input:"//[;+=]\n58;+=62;+=11101;+=32", expected:152},
+                    {input:"//[+-?]\n7+-?2+-?1+-?2\n3", expected:15},
+                    {input:"//[***]\n1***2***3", expected:6},
+                ])('given $input should return $expected',({input, expected})=>{
+                    //Arrange
+                    const sut = createSut();
+                    //Act
+                    const actual = sut.add(input)
+                    //Arrange
+                    expect(actual).toBe(expected)
+
+                })
+            })
+
+            describe('more than one delimiter', ()=>{
+                test.each([
+                    {input:"//[*][%]\n1*2%3", expected:6},
+                    {input:"//[;+=][9][1lñ]\n58;+=629111011lñ32", expected:152},
+                    {input:"//[***][\"\"\"]\n1***2\"\"\"3", expected:6},
+                ])('given $input should return $expected',({input, expected})=>{
+                    //Arrange
+                    const sut = createSut();
+                    //Act
+                    const actual = sut.add(input)
+                    //Arrange
+                    expect(actual).toBe(expected)
+
+                })     
+            })
+        })
 
         describe('negative numbers',()=>{
             test.each([
@@ -116,12 +148,9 @@ describe('string-calculator',()=>{
         })
 
 
-        // test('learning test', ()=>{
-        //     const a = '1001'.split(',').map(s=> Number.parseInt(s))
-        //     const b = a.filter(n => n <= 1000);
-        //     expect(b).toStrictEqual([])
-        //     expect(b.reduce((total,n)=>total+n)).toBe(0)
-        // })
+        test('learning test', ()=>{
+           expect("[*][%]".split(/\[|\]/).filter(s=> s)).toStrictEqual(['*','%'])
+        })
 
 
     })
